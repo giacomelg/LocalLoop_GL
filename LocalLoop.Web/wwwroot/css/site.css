@@ -1,0 +1,44 @@
+:root {
+    --texte: #1d1d1b;
+    --fond: #ffffff;
+    --trait: #d8d6d1;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: var(--texte);
+    background: var(--fond);
+    line-height: 1.5;
+}
+
+header, main, footer {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--trait);
+}
+
+#liste-objets {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+
+#liste-objets li {
+    border: 1px solid var(--trait);
+    padding: 1rem;
+}
+
+#liste-objets h2 {
+    font-size: 1.1rem;
+    margin: 0 0 .25rem;
+}

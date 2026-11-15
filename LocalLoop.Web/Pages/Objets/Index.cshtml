@@ -1,0 +1,25 @@
+@page "/objets"
+@model LocalLoop.Web.Pages.Objets.IndexModel
+@{
+    ViewData["Title"] = "Objets disponibles";
+}
+
+<h1>Objets disponibles</h1>
+
+<label for="filtre-categorie">Categorie</label>
+<select id="filtre-categorie">
+    <option value="">Toutes</option>
+    @foreach (var categorie in Model.Categories)
+    {
+        <option value="@categorie.Id">@categorie.Nom</option>
+    }
+</select>
+
+<p id="message" role="status"></p>
+
+<ul id="liste-objets"></ul>
+
+@section Scripts {
+    <script src="~/js/api/APIClient_Objets.js"></script>
+    <script src="~/js/pages/objets.js"></script>
+}
