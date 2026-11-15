@@ -23,6 +23,9 @@ Fin analyse des cas d'utilisation, mise à jour du MCD et début des écrans/maq
 02/11->08/11
 Finalisation du cahier d'analyse
 
+09/11 -> 15/11
+Création de l'architecture de base de l'application
+
 
 
 # LocalLoop
