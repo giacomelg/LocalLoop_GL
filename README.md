@@ -26,6 +26,9 @@ Finalisation du cahier d'analyse
 09/11 -> 15/11
 Création de l'architecture de base de l'application
 
+23/11 -> 29/11
+Ajout du front end dans le projet
+
 
 
 # LocalLoop
