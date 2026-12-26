@@ -1,18 +1,65 @@
-using LocalLoop.Web.DataServices;
+using System.Globalization;
+using System.Text.Json.Serialization;
+using LocalLoop.Web.Repositories;
+using LocalLoop.Web.Repositories.Interface;
+using LocalLoop.Web.Services.ServiceHelper;
+using LocalLoop.Web.Services.ServiceModel;
+using Microsoft.AspNetCore.Authentication.Cookies;
+
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// --- Couche presentation : les pages Razor (.cshtml / .cshtml.cs) ---
 builder.Services.AddRazorPages();
+builder.Services.AddControllers(options =>
+    options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true)
+    .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
-// --- Couche API : les controleurs appeles par les APIClient_*.js ---
-builder.Services.AddControllers();
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/compte/connexion";
+        options.ExpireTimeSpan = TimeSpan.FromHours(2);
+        options.Events.OnRedirectToLogin = context =>
+        {
+            if (context.Request.Path.StartsWithSegments("/api"))
+                context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            else
+                context.Response.Redirect(context.RedirectUri);
 
-// --- Couche acces aux donnees : un Repository par entite ---
-builder.Services.AddScoped<ObjetRepository>();
-builder.Services.AddScoped<UserRepository>();
+            return Task.CompletedTask;
+        };
+        options.Events.OnRedirectToAccessDenied = context =>
+        {
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return Task.CompletedTask;
+        };
+    });
 
-// --- Documentation Swagger, utile pour tester les endpoints ---
+builder.Services.AddScoped<IUtilisateurRepository, UtilisateurRepository>();
+builder.Services.AddScoped<ICategorieRepository, CategorieRepository>();
+builder.Services.AddScoped<IObjetRepository, ObjetRepository>();
+builder.Services.AddScoped<IPanierRepository, PanierRepository>();
+builder.Services.AddScoped<ICommandeRepository, CommandeRepository>();
+builder.Services.AddScoped<IEvaluationRepository, EvaluationRepository>();
+builder.Services.AddScoped<IEvaluationProprietaireRepository, EvaluationProprietaireRepository>();
+builder.Services.AddScoped<ISignalementRepository, SignalementRepository>();
+
+builder.Services.AddScoped<UtilisateurService>();
+builder.Services.AddScoped<CategorieService>();
+builder.Services.AddScoped<ObjetService>();
+builder.Services.AddScoped<PanierService>();
+builder.Services.AddScoped<CommandeService>();
+builder.Services.AddScoped<EvaluationService>();
+builder.Services.AddScoped<EvaluationProprietaireService>();
+builder.Services.AddScoped<SignalementService>();
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ConnectionService>();
+builder.Services.AddScoped<PhotoService>();
+builder.Services.AddScoped<MailService>();
+builder.Services.AddHttpClient<PaypalService>();
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -32,9 +79,10 @@ else
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapRazorPages();   // -> /Objets
-app.MapControllers();  // -> /api/objets
+app.MapRazorPages();
+app.MapControllers();
 
 app.Run();

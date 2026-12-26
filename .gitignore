@@ -15,3 +15,5 @@ build
 
 # typescript
 *.tsbuildinfo
+
+LocalLoop.Web/wwwroot/images/objets/
