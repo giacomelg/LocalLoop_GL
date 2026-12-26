@@ -29,6 +29,24 @@ Création de l'architecture de base de l'application
 23/11 -> 29/11
 Ajout du front end dans le projet
 
+FRONT END --
+14/12 -> 27/12
+Développement complet du back-end et mise en place de la base de données :
+
+- Nouvelle architecture : Controller -> Service -> Repository (avec interfaces) -> PostgreSQL
+- Séparation des services : ServiceModel (un par model) et ServiceHelper (outils)
+- UC-01 à UC-03 : inscription, connexion par cookie de session, modification du profil
+- UC-04, UC-07, UC-08 : création (avec photo), modification et recherche d'objets
+- UC-05, UC-06 : panier, réservation et paiement PayPal
+- UC-09, UC-10 : remise sur un objet, historique des transactions
+- Administration : catégories, traitement des signalements, suppression d'objets
+
+26/12
+- UC-11 à UC-13 : évaluation d'un objet, évaluation d'un utilisateur, signalement
+- Testing finale des 31 endpoints avant le push
+- Remplacement de l'ancien back-end sur GitHub
+
+
 
 
 # LocalLoop
